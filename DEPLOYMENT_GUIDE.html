@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrooveSync Deployment Guide - PDF Ready</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .title {
+            text-align: center;
+            color: #7c5cfc;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        
+        h1 {
+            color: #7c5cfc;
+            border-bottom: 3px solid #7c5cfc;
+            padding-bottom: 10px;
+            margin: 40px 0 20px 0;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            color: #0f0f13;
+            margin: 30px 0 15px 0;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            color: #666;
+            margin: 20px 0 10px 0;
+            page-break-after: avoid;
+        }
+        
+        .step-box {
+            background: #f9f9f9;
+            border-left: 5px solid #7c5cfc;
+            padding: 20px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background: #0f0f13;
+            color: #7c5cfc;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 13px;
+            page-break-inside: avoid;
+        }
+        
+        .output-block {
+            background: #e8e8f0;
+            color: #0f0f13;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 12px;
+            border-left: 3px solid #7c5cfc;
+            page-break-inside: avoid;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #2e7d32;
+            page-break-inside: avoid;
+        }
+        
+        .warning {
+            background: #fff3e0;
+            color: #e65100;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #e65100;
+            page-break-inside: avoid;
+        }
+        
+        .screenshot-note {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 10px;
+            border-radius: 3px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 3px solid #1565c0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #7c5cfc;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #7c5cfc;
+            font-size: 18px;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        .toc {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .toc ol {
+            margin-left: 20px;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            
+            h1 {
+                page-break-before: always;
+            }
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        
+        .grid-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .command-summary {
+            background: linear-gradient(135deg, #7c5cfc 0%, #5a4ab8 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="title">
+            <h1 style="border: none; margin-top: 0;">🎵 GrooveSync</h1>
+            <p style="font-size: 24px; color: #7c5cfc; margin: 0;">Synchronized Music Listening Platform</p>
+        </div>
+        
+        <div class="subtitle">
+            <p><strong>Complete Deployment Guide with Step-by-Step Instructions</strong></p>
+            <p>Version 1.0.0 | June 17, 2026</p>
+            <p>⏱️ Total Time: ~20-30 minutes | 📱 Platform: Windows, macOS, Linux</p>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3 style="margin-top: 0;">📚 Table of Contents</h3>
+            <ol>
+                <li><a href="#step1">Prerequisites Verification (5 min)</a></li>
+                <li><a href="#step2">Project Setup (3 min)</a></li>
+                <li><a href="#step3">Database Configuration (2 min)</a></li>
+                <li><a href="#step4">Environment Configuration (2 min)</a></li>
+                <li><a href="#step5">Start Backend Server (2 min)</a></li>
+                <li><a href="#step6">Start Web Application (2 min)</a></li>
+                <li><a href="#step7">Start Mobile App (1 min)</a></li>
+                <li><a href="#step8">Testing & Verification (5 min)</a></li>
+                <li><a href="#step9">Production Build (3 min)</a></li>
+                <li><a href="#step10">Docker Deployment (5 min)</a></li>
+                <li><a href="#step11">Cloud Deployment (5 min)</a></li>
+                <li><a href="#step12">Troubleshooting Guide</a></li>
+            </ol>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 1 -->
+        <h1 id="step1">STEP 1: Prerequisites Verification</h1>
+        
+        <p>Before starting deployment, verify all required tools are installed.</p>
+        
+        <h2>1.1 Check Node.js Installation</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+node --version
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+v18.19.0
+(or any version v18.0.0 or higher)
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Screenshot Note:</strong> Your terminal should show a version number starting with v18 or higher.
+            </div>
+        </div>
+        
+        <h2>1.2 Check npm Installation</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+npm --version
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+9.8.1
+(or any version v9.0.0 or higher)
+            </div>
+        </div>
+        
+        <h2>1.3 Check pnpm Installation</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+pnpm --version
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+11.7.0
+(or any version in v11.x.x range)
+            </div>
+            
+            <h3>If Not Installed:</h3>
+            <div class="code-block">
+npm install -g pnpm@11.7.0
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Installation Screenshot:</strong> Wait 30-60 seconds for pnpm to install globally.
+            </div>
+        </div>
+        
+        <h2>1.4 Check MongoDB Installation</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+mongosh --version
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+2.x.x (mongo shell version)
+            </div>
+            
+            <h3>If Not Installed:</h3>
+            <p>Download MongoDB Community Edition from:</p>
+            <p><strong>https://www.mongodb.com/try/download/community</strong></p>
+            
+            <div class="warning">
+                ⚠️ <strong>Important:</strong> Follow installation wizard completely and select "Install as Service" option.
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 1 Complete:</strong> All prerequisites verified. Proceed to Step 2.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 2 -->
+        <h1 id="step2">STEP 2: Project Setup</h1>
+        
+        <h2>2.1 Navigate to Project Directory</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+cd "C:\Users\u734719\OneDrive - Finastra\Self_Task\Git project\Music"
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Terminal Screenshot:</strong> Your terminal prompt should show you're in the Music directory.
+            </div>
+        </div>
+        
+        <h2>2.2 Verify Project Structure</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+dir
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+ Directory of C:\Users\u734719\...\Music
+
+    apps/
+    packages/
+    server/
+    DEPLOYMENT.md
+    DEPLOYMENT_CHECKLIST.md
+    pnpm-workspace.yaml
+    turbo.json
+    package.json
+            </div>
+        </div>
+        
+        <h2>2.3 Install All Dependencies</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+pnpm install
+            </div>
+            
+            <h3>Expected Output (Sample):</h3>
+            <div class="output-block">
+Scope: all 5 workspace projects
+ │ +1207 packages
+ │ added 977 packages
+ └─ done in 3m 6.2s
+            </div>
+            
+            <div class="warning">
+                ⏱️ <strong>Timing:</strong> This step takes 3-5 minutes. Be patient!
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Progress Screenshot:</strong> You'll see packages being resolved and downloaded.
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 2 Complete:</strong> Project dependencies installed. Proceed to Step 3.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 3 -->
+        <h1 id="step3">STEP 3: Database Configuration</h1>
+        
+        <h2>3.1 Start MongoDB Service</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute (Windows - Administrator PowerShell):</h3>
+            <div class="code-block">
+net start MongoDB
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+The MongoDB Service service is starting.
+The MongoDB Service service was started successfully.
+            </div>
+            
+            <div class="warning">
+                ⚠️ <strong>Important:</strong> You must run PowerShell as Administrator!
+            </div>
+        </div>
+        
+        <h2>3.2 Verify MongoDB Connection</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+mongosh
+            </div>
+            
+            <h3>Expected Output (Sample):</h3>
+            <div class="output-block">
+Current Mongosh Log ID: 60a1b2c3d4e5f6g7h8i9j0k1
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true
+Using MongoDB:          5.0.0
+Using Mongosh:          2.0.0
+            </div>
+            
+            <h3>To Exit MongoDB Shell:</h3>
+            <div class="code-block">
+exit
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>MongoDB Shell Screenshot:</strong> Shows successful connection to MongoDB.
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 3 Complete:</strong> MongoDB running and verified. Proceed to Step 4.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 4 -->
+        <h1 id="step4">STEP 4: Environment Configuration</h1>
+        
+        <h2>4.1 Navigate to Server Directory</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+cd server
+            </div>
+        </div>
+        
+        <h2>4.2 Create .env File</h2>
+        
+        <div class="step-box">
+            <h3>Option A: Copy Example File (Recommended)</h3>
+            <div class="code-block">
+copy .env.example .env
+            </div>
+            
+            <h3>Option B: Manual Creation</h3>
+            <p>1. Right-click in file explorer → New → Text Document</p>
+            <p>2. Name it ".env"</p>
+            <p>3. Open with VS Code</p>
+        </div>
+        
+        <h2>4.3 Edit .env File Contents</h2>
+        
+        <div class="step-box">
+            <h3>Open file with VS Code:</h3>
+            <div class="code-block">
+code .env
+            </div>
+            
+            <h3>Add These Contents:</h3>
+            <div class="code-block">
+# ========== SERVER ==========
+NODE_ENV=development
+PORT=4000
+CLIENT_URL=http://localhost:5173
+
+# ========== DATABASE ==========
+MONGODB_URI=mongodb://localhost:27017/groovesync
+
+# ========== AUTHENTICATION ==========
+JWT_SECRET=abcdef1234567890abcdef1234567890
+JWT_REFRESH_SECRET=0987654321fedcba0987654321fedcba
+
+# ========== CORS ==========
+CORS_ORIGIN=http://localhost:5173,http://localhost:3000
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>VS Code Screenshot:</strong> Shows .env file open with all required variables filled.
+            </div>
+        </div>
+        
+        <h2>4.4 Generate Secure Secrets (Optional but Recommended)</h2>
+        
+        <div class="step-box">
+            <h3>Generate Random Secret:</h3>
+            <div class="code-block">
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+            </div>
+            
+            <h3>Expected Output (Example):</h3>
+            <div class="output-block">
+7a8b9c0d1e2f3g4h5i6j7k8l9m0n1o2p
+            </div>
+            
+            <p>Copy this value and paste as <code>JWT_SECRET</code> in .env</p>
+            <p>Run command again for <code>JWT_REFRESH_SECRET</code></p>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 4 Complete:</strong> Environment configured. Proceed to Step 5.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 5 -->
+        <h1 id="step5">STEP 5: Start Backend Server</h1>
+        
+        <h2>5.1 Open Terminal 1</h2>
+        
+        <div class="step-box">
+            <h3>In VS Code:</h3>
+            <p>Press <code>Ctrl + ~</code> (backtick key) to open integrated terminal</p>
+            
+            <div class="screenshot-note">
+                📸 <strong>Terminal Screenshot:</strong> Shows VS Code with terminal at bottom.
+            </div>
+        </div>
+        
+        <h2>5.2 Verify You're in Server Directory</h2>
+        
+        <div class="step-box">
+            <h3>Command to Check:</h3>
+            <div class="code-block">
+cd server
+pwd
+# or on Windows:
+cd server
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+C:\Users\...\Music\server
+            </div>
+        </div>
+        
+        <h2>5.3 Start Development Server</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+pnpm dev
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+GrooveSync server running on http://localhost:4000
+MongoDB connected to mongodb://localhost:27017/groovesync
+Socket.io listening on port 4000
+Press Ctrl+C to stop
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Backend Running Screenshot:</strong> Terminal shows server running message.
+            </div>
+        </div>
+        
+        <h2>5.4 Verify Backend Health (In New Terminal)</h2>
+        
+        <div class="step-box">
+            <h3>Open New PowerShell Window and Run:</h3>
+            <div class="code-block">
+curl http://localhost:4000/health
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+{"status":"ok"}
+            </div>
+            
+            <div class="success">
+                ✅ Backend is running and responding!
+            </div>
+        </div>
+        
+        <div class="command-summary">
+            <strong>✓ Keep this terminal open and running!</strong>
+            Do not close Terminal 1 until you finish testing.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 6 -->
+        <h1 id="step6">STEP 6: Start Web Application</h1>
+        
+        <h2>6.1 Open Terminal 2</h2>
+        
+        <div class="step-box">
+            <h3>In VS Code:</h3>
+            <p>Press <code>Ctrl + Shift + ~</code> to open second terminal</p>
+            
+            <h3>Or use separate PowerShell window</h3>
+        </div>
+        
+        <h2>6.2 Navigate to Web App Directory</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+cd apps/web
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+C:\Users\...\Music\apps\web
+            </div>
+        </div>
+        
+        <h2>6.3 Start Vite Development Server</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+pnpm dev
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+  VITE v5.3.1  ready in 234 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  press h + enter to show help
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Vite Running Screenshot:</strong> Terminal shows Vite dev server started.
+            </div>
+        </div>
+        
+        <h2>6.4 Open Web App in Browser</h2>
+        
+        <div class="step-box">
+            <h3>Click or Copy-Paste URL:</h3>
+            <div class="code-block">
+http://localhost:5173
+            </div>
+            
+            <h3>Or press Ctrl+Click on the URL in terminal</h3>
+            
+            <h3>Expected Page:</h3>
+            <p>Login page with:</p>
+            <ul>
+                <li>Email input field</li>
+                <li>Password input field</li>
+                <li>"Register" link</li>
+                <li>Dark theme (black background)</li>
+                <li>Purple accent color</li>
+            </ul>
+            
+            <div class="screenshot-note">
+                📸 <strong>Web App Screenshot:</strong> Browser showing GrooveSync login page at localhost:5173.
+            </div>
+        </div>
+        
+        <div class="command-summary">
+            <strong>✓ Keep this terminal open and running!</strong>
+            Do not close Terminal 2 until you finish testing.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 7 -->
+        <h1 id="step7">STEP 7: Start Mobile App</h1>
+        
+        <h2>7.1 Open Terminal 3</h2>
+        
+        <div class="step-box">
+            <h3>Open another terminal</h3>
+            <p>In VS Code: <code>Ctrl + Shift + ~</code></p>
+            <p>Or: Open separate PowerShell window</p>
+        </div>
+        
+        <h2>7.2 Navigate to Mobile Directory</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+cd apps/mobile
+            </div>
+        </div>
+        
+        <h2>7.3 Start Expo Development Server</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+pnpm start
+            </div>
+            
+            <h3>Expected Output (Sample):</h3>
+            <div class="output-block">
+Starting Expo development server...
+[Tunnel] Ready at https://u1234567890.exp.direct
+[Local] Expo Go app:
+  http://localhost:8081
+Scan the QR code below:
+  ▄▄▄▄▄▄▄▄▄▄▄
+  █ ▀▄ ▀█▀█▀ █
+  █  █ █▀ ▀ ▀█
+  █▄▀▄▀▄ ▄ ▀ █
+  ▄▄▄▄▄▄▄▄▄▄▄
+
+Press a | Android
+Press i | iOS Simulator (macOS only)
+Press w | Web
+Press r | Restart dev server
+Press q | Quit
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Expo QR Code Screenshot:</strong> Terminal shows QR code for mobile scanning.
+            </div>
+        </div>
+        
+        <h2>7.4 Open App on Mobile Device</h2>
+        
+        <div class="step-box">
+            <h3>On Your Phone:</h3>
+            <ol>
+                <li>Download "Expo Go" app from App Store or Google Play</li>
+                <li>Open Expo Go app</li>
+                <li>Scan QR code from terminal with phone camera</li>
+                <li>App loads in 10-30 seconds</li>
+            </ol>
+            
+            <div class="screenshot-note">
+                📸 <strong>Mobile App Screenshot:</strong> Phone showing GrooveSync login screen in Expo Go.
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 7 Complete:</strong> All 3 services running! Proceed to Step 8.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 8 -->
+        <h1 id="step8">STEP 8: Testing & Verification</h1>
+        
+        <h2>8.1 Register New User</h2>
+        
+        <div class="step-box">
+            <h3>In Web Browser:</h3>
+            <ol>
+                <li>Go to http://localhost:5173</li>
+                <li>Click "Register" button</li>
+                <li>Fill in form:
+                    <ul>
+                        <li><strong>Email:</strong> test@example.com</li>
+                        <li><strong>Username:</strong> testuser</li>
+                        <li><strong>Password:</strong> password123</li>
+                    </ul>
+                </li>
+                <li>Click "Register" button</li>
+                <li>Wait for redirect</li>
+            </ol>
+            
+            <div class="screenshot-note">
+                📸 <strong>Registration Form Screenshot:</strong> Shows registration page with filled form.
+            </div>
+        </div>
+        
+        <h2>8.2 Login</h2>
+        
+        <div class="step-box">
+            <h3>After Registration Completes:</h3>
+            <ol>
+                <li>Fill login form:
+                    <ul>
+                        <li><strong>Email:</strong> test@example.com</li>
+                        <li><strong>Password:</strong> password123</li>
+                    </ul>
+                </li>
+                <li>Click "Login" button</li>
+                <li>Wait for redirect to Dashboard</li>
+            </ol>
+            
+            <h3>Expected Dashboard Page Shows:</h3>
+            <ul>
+                <li>"Create Room" button</li>
+                <li>"Join via Token" section</li>
+                <li>Empty rooms list</li>
+            </ul>
+            
+            <div class="screenshot-note">
+                📸 <strong>Dashboard Screenshot:</strong> Shows successful login and dashboard page.
+            </div>
+        </div>
+        
+        <h2>8.3 Create Room</h2>
+        
+        <div class="step-box">
+            <h3>Steps:</h3>
+            <ol>
+                <li>Click "Create Room" button</li>
+                <li>Enter room name: <code>Test Sync</code></li>
+                <li>Click "Create" button</li>
+                <li>Wait for redirect</li>
+            </ol>
+            
+            <div class="screenshot-note">
+                📸 <strong>Room Creation Screenshot:</strong> Shows room creation form.
+            </div>
+        </div>
+        
+        <h2>8.4 Add YouTube Track</h2>
+        
+        <div class="step-box">
+            <h3>In Room Page:</h3>
+            <ol>
+                <li>Find "Add Track" form</li>
+                <li>Select "YouTube URL" tab</li>
+                <li>Paste URL: <code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code></li>
+                <li>Click "Add Track"</li>
+                <li>Wait for track to appear in queue</li>
+            </ol>
+            
+            <h3>Expected:</h3>
+            <p>Track appears in queue with thumbnail and duration</p>
+            
+            <div class="screenshot-note">
+                📸 <strong>Track Added Screenshot:</strong> Shows queue with YouTube track added.
+            </div>
+        </div>
+        
+        <h2>8.5 Test Playback</h2>
+        
+        <div class="step-box">
+            <h3>Play the Track:</h3>
+            <ol>
+                <li>Click "Play" button (you must be DJ)</li>
+                <li>YouTube player loads</li>
+                <li>Audio plays</li>
+                <li>Position counter shows current time</li>
+            </ol>
+            
+            <h3>Verify:</h3>
+            <ul>
+                <li>Volume slider works (0-100%)</li>
+                <li>Pause button stops playback</li>
+                <li>Skip button plays next track</li>
+            </ul>
+            
+            <div class="screenshot-note">
+                📸 <strong>Player Screenshot:</strong> Shows YouTube video playing in room.
+            </div>
+        </div>
+        
+        <h2>8.6 Multi-Device Sync Test</h2>
+        
+        <div class="step-box">
+            <h3>Setup (3 Devices/Tabs):</h3>
+            <ul>
+                <li><strong>Tab 1:</strong> http://localhost:5173 (logged in)</li>
+                <li><strong>Tab 2:</strong> http://localhost:5173 in Incognito (same user)</li>
+                <li><strong>Mobile:</strong> Expo Go (same user)</li>
+            </ul>
+            
+            <h3>Test Steps:</h3>
+            <ol>
+                <li>In Tab 1, click Play</li>
+                <li>Check Tab 2: Should start playing at ~same time</li>
+                <li>Check Mobile: Should start playing at ~same time</li>
+                <li>All should be within 500ms of each other</li>
+            </ol>
+            
+            <h3>Expected Result:</h3>
+            <p style="color: green;"><strong>✓</strong> All devices play synchronized audio</p>
+            
+            <div class="screenshot-note">
+                📸 <strong>Sync Test Screenshot:</strong> Shows multiple browser tabs with same video playing.
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 8 Complete:</strong> All tests passing! Ready for production.
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 9 -->
+        <h1 id="step9">STEP 9: Production Build</h1>
+        
+        <h2>9.1 Build Backend</h2>
+        
+        <div class="step-box">
+            <h3>Stop dev server first:</h3>
+            <p>In backend terminal, press <code>Ctrl+C</code></p>
+            
+            <h3>Then Build:</h3>
+            <div class="code-block">
+cd server
+pnpm build
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+Successfully compiled TypeScript
+Output directory: dist/
+Files generated: 25 files
+            </div>
+        </div>
+        
+        <h2>9.2 Build Web App</h2>
+        
+        <div class="step-box">
+            <h3>Stop dev server first:</h3>
+            <p>In web terminal, press <code>Ctrl+C</code></p>
+            
+            <h3>Then Build:</h3>
+            <div class="code-block">
+cd apps/web
+pnpm build
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+vite v5.3.1 building for production...
+✓ 1234 modules transformed
+dist/index.html          0.50 kB
+dist/assets/main.xxxxx.js           125.45 kB
+dist/assets/vendor.xxxxx.js         450.32 kB
+dist/assets/styles.xxxxx.css        15.23 kB
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Build Output Screenshot:</strong> Shows successful build completion.
+            </div>
+        </div>
+        
+        <h2>9.3 Test Production Build Locally</h2>
+        
+        <div class="step-box">
+            <h3>Preview Production Build:</h3>
+            <div class="code-block">
+cd apps/web
+pnpm preview
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+  ➜  local:   http://localhost:4173/
+            </div>
+            
+            <h3>Test in Browser:</h3>
+            <ol>
+                <li>Go to http://localhost:4173</li>
+                <li>Try to login</li>
+                <li>Verify all features work</li>
+            </ol>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Step 9 Complete:</strong> Production builds ready. Ready for deployment!
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 10 -->
+        <h1 id="step10">STEP 10: Docker Deployment</h1>
+        
+        <h2>10.1 Install Docker</h2>
+        
+        <div class="step-box">
+            <h3>Download Docker Desktop:</h3>
+            <p>Go to: https://www.docker.com/products/docker-desktop</p>
+            <p>Follow installation wizard</p>
+            
+            <h3>Verify Installation:</h3>
+            <div class="code-block">
+docker --version
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+Docker version 24.0.0, build xxxxx
+            </div>
+        </div>
+        
+        <h2>10.2 Build Docker Image</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+docker build -t groovesync:latest .
+            </div>
+            
+            <h3>Expected Output (Sample):</h3>
+            <div class="output-block">
+[1/2] FROM node:18-alpine
+[2/2] COPY . .
+Successfully built abc123def456
+Successfully tagged groovesync:latest
+            </div>
+            
+            <div class="warning">
+                ⏱️ <strong>Timing:</strong> First build takes 2-5 minutes. Subsequent builds are faster.
+            </div>
+        </div>
+        
+        <h2>10.3 Run Docker Container</h2>
+        
+        <div class="step-box">
+            <h3>Command to Execute:</h3>
+            <div class="code-block">
+docker run -d \
+  -p 4000:4000 \
+  -e MONGODB_URI="mongodb://host.docker.internal:27017/groovesync" \
+  -e JWT_SECRET="your-secret-key" \
+  -e JWT_REFRESH_SECRET="your-refresh-secret" \
+  --name groovesync \
+  groovesync:latest
+            </div>
+            
+            <h3>On Windows PowerShell:</h3>
+            <div class="code-block">
+docker run -d `
+  -p 4000:4000 `
+  -e MONGODB_URI="mongodb://host.docker.internal:27017/groovesync" `
+  -e JWT_SECRET="your-secret-key" `
+  -e JWT_REFRESH_SECRET="your-refresh-secret" `
+  --name groovesync `
+  groovesync:latest
+            </div>
+        </div>
+        
+        <h2>10.4 Verify Container Running</h2>
+        
+        <div class="step-box">
+            <h3>Check Running Containers:</h3>
+            <div class="code-block">
+docker ps
+            </div>
+            
+            <h3>Expected Output (Sample):</h3>
+            <div class="output-block">
+CONTAINER ID   IMAGE              STATUS     PORTS
+abc123def456   groovesync:latest  Up 2 mins  0.0.0.0:4000->4000/tcp
+            </div>
+            
+            <h3>Check Logs:</h3>
+            <div class="code-block">
+docker logs -f groovesync
+            </div>
+            
+            <h3>Should Show:</h3>
+            <div class="output-block">
+GrooveSync server running on http://localhost:4000
+MongoDB connected...
+Socket.io listening on port 4000
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Docker container deployed!</strong> Backend accessible at http://localhost:4000
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 11 -->
+        <h1 id="step11">STEP 11: Cloud Deployment</h1>
+        
+        <h2>11.1 Deploy Web App to Vercel</h2>
+        
+        <div class="step-box">
+            <h3>Install Vercel CLI:</h3>
+            <div class="code-block">
+npm install -g vercel
+            </div>
+            
+            <h3>Login to Vercel:</h3>
+            <div class="code-block">
+vercel login
+            </div>
+            <p>Follows browser authentication flow</p>
+            
+            <h3>Deploy:</h3>
+            <div class="code-block">
+cd apps/web
+vercel --prod
+            </div>
+            
+            <h3>Follow Prompts:</h3>
+            <ul>
+                <li>Project name: groovesync-web</li>
+                <li>Link to existing project: No</li>
+                <li>Directory: ./</li>
+                <li>Modify settings: No</li>
+            </ul>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+✓ Production URL: https://groovesync-web.vercel.app
+            </div>
+            
+            <div class="screenshot-note">
+                📸 <strong>Vercel Deployment Screenshot:</strong> Shows production URL.
+            </div>
+        </div>
+        
+        <h2>11.2 Deploy Backend to Heroku</h2>
+        
+        <div class="step-box">
+            <h3>Install Heroku CLI:</h3>
+            <p>Download from: https://devcenter.heroku.com/articles/heroku-cli</p>
+            
+            <h3>Login to Heroku:</h3>
+            <div class="code-block">
+heroku login
+            </div>
+            
+            <h3>Create App:</h3>
+            <div class="code-block">
+heroku create groovesync-api
+            </div>
+            
+            <h3>Set Environment Variables:</h3>
+            <div class="code-block">
+heroku config:set MONGODB_URI="mongodb+srv://user:pass@cluster.mongodb.net/groovesync"
+heroku config:set JWT_SECRET="your-secret-key"
+heroku config:set JWT_REFRESH_SECRET="your-refresh-secret"
+            </div>
+            
+            <h3>Deploy:</h3>
+            <div class="code-block">
+git push heroku main
+            </div>
+            
+            <h3>Verify:</h3>
+            <div class="code-block">
+heroku logs --tail
+            </div>
+            
+            <h3>Expected Output:</h3>
+            <div class="output-block">
+2026-06-17T12:34:56.000000+00:00 app[web.1]: GrooveSync server running on http://localhost:4000
+            </div>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Both apps deployed to cloud!</strong>
+            <br/>
+            Web: https://groovesync-web.vercel.app<br/>
+            API: https://groovesync-api.herokuapp.com
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- STEP 12 -->
+        <h1 id="step12">STEP 12: Troubleshooting Guide</h1>
+        
+        <table>
+            <tr>
+                <th>Issue</th>
+                <th>Error Message</th>
+                <th>Solution</th>
+            </tr>
+            <tr>
+                <td><strong>Port 4000 in Use</strong></td>
+                <td>EADDRINUSE: address already in use :::4000</td>
+                <td><div class="code-block" style="margin: 0; padding: 5px;">netstat -ano | findstr :4000
+taskkill /PID &lt;PID&gt; /F</div></td>
+            </tr>
+            <tr>
+                <td><strong>MongoDB Not Running</strong></td>
+                <td>Cannot connect to MongoDB at mongodb://localhost:27017</td>
+                <td><div class="code-block" style="margin: 0; padding: 5px;">net start MongoDB</div></td>
+            </tr>
+            <tr>
+                <td><strong>Socket.io Not Connected</strong></td>
+                <td>WebSocket connection failed</td>
+                <td>Check backend running: curl http://localhost:4000/health</td>
+            </tr>
+            <tr>
+                <td><strong>Mobile Won't Connect</strong></td>
+                <td>Cannot reach server from Expo</td>
+                <td>Use IP instead of localhost: http://192.168.x.x:4000</td>
+            </tr>
+            <tr>
+                <td><strong>npm/pnpm Not Found</strong></td>
+                <td>'npm' is not recognized as an internal or external command</td>
+                <td>Install Node.js from nodejs.org</td>
+            </tr>
+        </table>
+        
+        <h2>12.1 General Debugging Steps</h2>
+        
+        <div class="step-box">
+            <h3>Check All Services Running:</h3>
+            <div class="code-block">
+# Check Backend
+curl http://localhost:4000/health
+
+# Check if MongoDB is running
+mongosh
+
+# Check ports in use
+netstat -ano | findstr :4000
+netstat -ano | findstr :5173
+netstat -ano | findstr :8081
+            </div>
+        </div>
+        
+        <h2>12.2 Clear Cache and Reinstall</h2>
+        
+        <div class="step-box">
+            <h3>If Nothing Works:</h3>
+            <div class="code-block">
+# From project root
+rm -r node_modules
+rm pnpm-lock.yaml
+pnpm install
+            </div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- Final Checklist -->
+        <h1>✅ Final Deployment Checklist</h1>
+        
+        <div class="step-box">
+            <h3>Before Deployment:</h3>
+            <ul class="checklist">
+                <li>Node.js 18+ installed</li>
+                <li>MongoDB running</li>
+                <li>.env file created and filled</li>
+                <li>pnpm install completed</li>
+                <li>No build errors</li>
+            </ul>
+            
+            <h3>Development Testing:</h3>
+            <ul class="checklist">
+                <li>Backend running on port 4000</li>
+                <li>Web app running on port 5173</li>
+                <li>Mobile app running in Expo</li>
+                <li>Can register new user</li>
+                <li>Can login successfully</li>
+                <li>Can create room</li>
+                <li>Can add track</li>
+                <li>Can play track</li>
+                <li>Sync works across devices</li>
+            </ul>
+            
+            <h3>Production Ready:</h3>
+            <ul class="checklist">
+                <li>Production builds successful</li>
+                <li>Docker image built (if using)</li>
+                <li>Deployed to Vercel (web)</li>
+                <li>Deployed to Heroku (backend)</li>
+                <li>Verified production URLs work</li>
+                <li>Monitoring set up</li>
+                <li>Backup procedures documented</li>
+            </ul>
+        </div>
+        
+        <!-- Success Message -->
+        <div style="background: linear-gradient(135deg, #7c5cfc 0%, #5a4ab8 100%); color: white; padding: 30px; border-radius: 10px; margin-top: 40px; text-align: center;">
+            <h2 style="color: white; border: none; margin-top: 0;">🎉 Deployment Complete!</h2>
+            <p style="font-size: 18px; margin: 15px 0;">Your GrooveSync application is now live and ready to use.</p>
+            
+            <h3 style="color: #fff; margin-top: 20px;">Production URLs:</h3>
+            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p><strong>Web App:</strong> https://groovesync-web.vercel.app</p>
+                <p><strong>Backend API:</strong> https://groovesync-api.herokuapp.com</p>
+            </div>
+            
+            <h3 style="color: #fff; margin-top: 20px;">Next Steps:</h3>
+            <ol style="text-align: left; display: inline-block;">
+                <li>Share URLs with your team</li>
+                <li>Monitor error logs regularly</li>
+                <li>Setup automated backups</li>
+                <li>Plan feature updates</li>
+                <li>Scale as needed</li>
+            </ol>
+        </div>
+        
+        <!-- Footer -->
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #ddd; text-align: center; color: #666;">
+            <p><strong>GrooveSync Deployment Guide v1.0.0</strong></p>
+            <p>Generated: June 17, 2026</p>
+            <p>For more information, see DEPLOYMENT.md, OPERATIONS.md, and QUICK_REFERENCE.md</p>
+        </div>
+    </div>
+</body>
+</html>
