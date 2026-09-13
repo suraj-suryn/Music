@@ -12,6 +12,14 @@ server/   Express + Socket.io backend (rooms, playback sync, chat, uploads)
 client/   React + Vite frontend (player, queue, chat, invite/QR, controls)
 ```
 
+> **Quick start:** see [HOW_TO_RUN.md](HOW_TO_RUN.md) for copy-paste step-by-step setup, LAN/phone testing, and
+> troubleshooting. The short version:
+> ```
+> npm run install:all
+> npm run dev
+> ```
+> then open http://localhost:5173.
+
 ## Setup
 
 ### 1. Backend

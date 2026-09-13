@@ -1,4 +1,6 @@
-export const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:4000';
+// Falls back to whatever host the page was loaded from (port 4000) so LAN devices
+// (e.g. a phone opening the Vite "Network" URL) reach the right backend automatically.
+export const SERVER_URL = import.meta.env.VITE_SERVER_URL || `${window.location.protocol}//${window.location.hostname}:4000`;
 
 export async function checkRoomExists(code) {
   const res = await fetch(`${SERVER_URL}/api/rooms/${code}/exists`);

@@ -6,5 +6,7 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    // Allow LAN IPs and Cloudflare Quick Tunnel hostnames (used for temporary internet access in dev).
+    allowedHosts: ['.trycloudflare.com'],
   },
 });
