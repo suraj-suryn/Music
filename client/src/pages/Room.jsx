@@ -8,6 +8,9 @@ import Participants from '../components/Participants.jsx';
 import Reactions from '../components/Reactions.jsx';
 import InvitePanel from '../components/InvitePanel.jsx';
 import JoinApprovalModal from '../components/JoinApprovalModal.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
+
+const AVATAR_CHOICES = ['🦄', '🐯', '🐸', '🦊', '🐼', '🐨', '🦁', '🐵', '🐙', '🦋', '🐳', '🦉', '🐧', '🦖', '🐝', '🌟'];
 
 export default function Room() {
   const { code } = useParams();
@@ -26,6 +29,7 @@ export default function Room() {
   const [mobileTab, setMobileTab] = useState('player'); // player | queue | chat | people
   const [renaming, setRenaming] = useState(false);
   const [newName, setNewName] = useState('');
+  const [pickingAvatar, setPickingAvatar] = useState(false);
 
   const tryJoin = useCallback((password) => {
     setGateBusy(true);
@@ -96,6 +100,16 @@ export default function Room() {
     };
   }, [code, socket, navigate]);
 
+  // Keep `you` (role/avatar/name) in sync when the host promotes/demotes or you rename/re-pick avatar.
+  useEffect(() => {
+    if (!room || !you) return;
+    const updated = room.participants.find((p) => p.id === you.id);
+    if (updated && (updated.role !== you.role || updated.name !== you.name || updated.avatar !== you.avatar)) {
+      setYou(updated);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [room]);
+
   function respondToJoin(reqId, approve) {
     socket.emit('room:joinApprove', { reqId, approve });
     setJoinRequests((prev) => prev.filter((r) => r.reqId !== reqId));
@@ -165,6 +179,17 @@ export default function Room() {
           ) : (
             <button className="btn small ghost" onClick={() => { setRenaming(true); setNewName(you.name); }}>✏️ Rename</button>
           )}
+          <div className="avatar-picker-wrap">
+            <button className="btn small ghost" onClick={() => setPickingAvatar((v) => !v)}>{you.avatar || '🙂'} Avatar</button>
+            {pickingAvatar && (
+              <div className="avatar-picker">
+                {AVATAR_CHOICES.map((a) => (
+                  <button key={a} className="emoji-btn" onClick={() => { socket.emit('user:setAvatar', a); setPickingAvatar(false); }}>{a}</button>
+                ))}
+              </div>
+            )}
+          </div>
+          <ThemeToggle />
           <button className="btn small ghost" onClick={() => { socket.emit('room:leave'); navigate('/'); }}>Leave</button>
         </div>
       </header>

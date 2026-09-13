@@ -1,6 +1,11 @@
-const { RoomManager } = require('./roomManager');
+const { RoomManager, RateLimiter, AVATAR_EMOJIS } = require('./roomManager');
 
 const manager = new RoomManager();
+
+// Simple abuse guards: N actions per window, per socket.
+const chatLimiter = new RateLimiter(8, 10_000); // 8 messages / 10s
+const reactionLimiter = new RateLimiter(15, 10_000); // 15 reactions / 10s
+const queueAddLimiter = new RateLimiter(10, 30_000); // 10 songs / 30s
 
 function sanitizeName(name) {
   return String(name || 'Guest').trim().slice(0, 24) || 'Guest';
@@ -122,9 +127,20 @@ function attachSocketHandlers(io) {
     }));
 
     // ---------- QUEUE ----------
-    socket.on('queue:add', (track) => {
+    socket.on('queue:add', (payload, cb) => {
       const room = manager.getRoomBySocket(socket.id);
-      if (!room || !track) return;
+      const track = payload && payload.track ? payload.track : payload;
+      if (!room || !track) return cb && cb({ ok: false, error: 'Not in a room' });
+
+      if (!queueAddLimiter.allow(socket.id)) {
+        return cb && cb({ ok: false, error: 'Slow down — too many songs added recently.' });
+      }
+
+      const isDuplicate = room.queue.some((t) => t.type === track.type && t.source === track.source);
+      if (isDuplicate && !payload?.force) {
+        return cb && cb({ ok: false, duplicate: true, error: 'This song is already in the queue.' });
+      }
+
       const participant = room.participants.get(socket.id);
       const item = {
         id: manager.newId(),
@@ -137,12 +153,16 @@ function attachSocketHandlers(io) {
         addedBy: socket.id,
         addedByName: participant ? participant.name : 'Guest',
       };
-      room.queue.push(item);
+
+      const insertAt = payload && payload.insertAt === 'next' && room.currentIndex >= 0 ? room.currentIndex + 1 : room.queue.length;
+      room.queue.splice(insertAt, 0, item);
+      if (insertAt <= room.currentIndex) room.currentIndex += 1;
       if (room.currentIndex === -1) {
         room.currentIndex = 0;
         room.playback = { isPlaying: true, position: 0, updatedAt: Date.now(), rate: 1 };
       }
       broadcastState(io, room);
+      cb && cb({ ok: true });
     });
 
     socket.on('queue:remove', (trackId) => withControl(socket, (room) => {
@@ -164,6 +184,8 @@ function attachSocketHandlers(io) {
 
     socket.on('queue:jump', (index) => withControl(socket, (room) => {
       if (index < 0 || index >= room.queue.length) return;
+      const prev = room.currentTrack();
+      if (prev && index !== room.currentIndex) room.history.push({ ...prev, playedAt: Date.now() });
       room.currentIndex = index;
       room.playback = { isPlaying: true, position: 0, updatedAt: Date.now(), rate: 1 };
       room.skipVotes.clear();
@@ -186,12 +208,16 @@ function attachSocketHandlers(io) {
     socket.on('chat:message', (text) => {
       const room = manager.getRoomBySocket(socket.id);
       if (!room) return;
+      if (!chatLimiter.allow(socket.id)) {
+        return socket.emit('rate:limited', { scope: 'chat', message: 'You are sending messages too fast.' });
+      }
       const participant = room.participants.get(socket.id);
       if (!text || !String(text).trim()) return;
       const msg = {
         id: manager.newId(),
         userId: socket.id,
         name: participant ? participant.name : 'Guest',
+        avatar: participant ? participant.avatar : '🙂',
         text: String(text).slice(0, 500),
         ts: Date.now(),
       };
@@ -203,6 +229,9 @@ function attachSocketHandlers(io) {
     socket.on('reaction:send', (emoji) => {
       const room = manager.getRoomBySocket(socket.id);
       if (!room) return;
+      if (!reactionLimiter.allow(socket.id)) {
+        return socket.emit('rate:limited', { scope: 'reaction', message: 'Slow down with the reactions!' });
+      }
       const participant = room.participants.get(socket.id);
       const allowed = ['❤️', '🔥', '😂', '👏', '🎉', '😮', '💃', '👍'];
       if (!allowed.includes(emoji)) return;
@@ -247,6 +276,17 @@ function attachSocketHandlers(io) {
       if (!p) return;
       p.name = sanitizeName(name);
       broadcastParticipants(io, room);
+      broadcastState(io, room);
+    });
+
+    socket.on('user:setAvatar', (avatar) => {
+      const room = manager.getRoomBySocket(socket.id);
+      if (!room) return;
+      const p = room.participants.get(socket.id);
+      if (!p || !AVATAR_EMOJIS.includes(avatar)) return;
+      p.avatar = avatar;
+      broadcastParticipants(io, room);
+      broadcastState(io, room);
     });
 
     // ---------- LEAVE / DISCONNECT ----------
@@ -269,6 +309,9 @@ function attachSocketHandlers(io) {
 }
 
 function advanceTrack(room, direction) {
+  const prev = room.currentTrack();
+  if (prev) room.history.push({ ...prev, playedAt: Date.now() });
+
   if (room.queue.length === 0) {
     room.currentIndex = -1;
     return;

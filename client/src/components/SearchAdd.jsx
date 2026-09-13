@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { searchYouTube, resolveYouTubeLink, extractYouTubeId, uploadAudioFile } from '../api.js';
 
-export default function SearchAdd({ socket }) {
+export default function SearchAdd({ socket, queue = [] }) {
   const [tab, setTab] = useState('search'); // search | link | upload
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
@@ -9,10 +9,19 @@ export default function SearchAdd({ socket }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [progress, setProgress] = useState(0);
+  const [playNext, setPlayNext] = useState(false);
   const fileInputRef = useRef(null);
 
-  function addTrack(track) {
-    socket.emit('queue:add', track);
+  function addTrack(track, force = false) {
+    const isDuplicate = queue.some((t) => t.type === track.type && t.source === track.source);
+    if (isDuplicate && !force) {
+      const confirmed = window.confirm('This song is already in the queue. Add it again anyway?');
+      if (!confirmed) return;
+      force = true;
+    }
+    socket.emit('queue:add', { track, insertAt: playNext ? 'next' : 'end', force }, (res) => {
+      if (res && !res.ok && !res.duplicate) setError(res.error);
+    });
   }
 
   async function handleSearch(e) {
@@ -81,6 +90,11 @@ export default function SearchAdd({ socket }) {
         <button className={tab === 'link' ? 'tab active' : 'tab'} onClick={() => setTab('link')}>Paste Link</button>
         <button className={tab === 'upload' ? 'tab active' : 'tab'} onClick={() => setTab('upload')}>Upload File</button>
       </div>
+
+      <label className="checkbox-row play-next-row">
+        <input type="checkbox" checked={playNext} onChange={(e) => setPlayNext(e.target.checked)} />
+        Play next (instead of adding to the end)
+      </label>
 
       {tab === 'search' && (
         <>

@@ -4,7 +4,12 @@ const bcrypt = require('bcryptjs');
 const genCode = customAlphabet('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 6);
 const genId = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 12);
 
-/** @typedef {{id:string,title:string,artist?:string,thumbnail?:string,type:'youtube'|'url'|'upload',source:string,duration?:number,addedBy:string,addedByName:string}} Track */
+const AVATAR_EMOJIS = ['🦄', '🐯', '🐸', '🦊', '🐼', '🐨', '🦁', '🐵', '🐙', '🦋', '🐳', '🦉', '🐧', '🦖', '🐝', '🌟'];
+function avatarFor(id) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  return AVATAR_EMOJIS[hash % AVATAR_EMOJIS.length];
+}
 
 class Room {
   constructor({ name, hostSocketId, hostName, password, requireApproval }) {
@@ -15,9 +20,9 @@ class Room {
     this.requireApproval = !!requireApproval;
     this.createdAt = Date.now();
 
-    /** @type {Map<string, {id:string,name:string,role:'host'|'codj'|'guest',joinedAt:number}>} */
+    /** @type {Map<string, {id:string,name:string,role:'host'|'codj'|'guest',avatar:string,joinedAt:number}>} */
     this.participants = new Map();
-    this.participants.set(hostSocketId, { id: hostSocketId, name: hostName, role: 'host', joinedAt: Date.now() });
+    this.participants.set(hostSocketId, { id: hostSocketId, name: hostName, role: 'host', avatar: avatarFor(hostSocketId), joinedAt: Date.now() });
 
     /** @type {Track[]} */
     this.queue = [];
@@ -73,6 +78,7 @@ class Room {
       skipVotes: this.skipVotes.size,
       neededSkipVotes: this.neededSkipVotes(),
       chat: this.chat.slice(-100),
+      history: this.history.slice(-20),
     };
   }
 
@@ -107,7 +113,7 @@ class RoomManager {
   }
 
   addParticipant(room, socketId, name, role = 'guest') {
-    room.participants.set(socketId, { id: socketId, name, role, joinedAt: Date.now() });
+    room.participants.set(socketId, { id: socketId, name, role, avatar: avatarFor(socketId), joinedAt: Date.now() });
     this.socketRoom.set(socketId, room.code);
   }
 
@@ -139,4 +145,30 @@ class RoomManager {
   }
 }
 
-module.exports = { RoomManager, Room };
+/** Simple in-memory sliding-window rate limiter: maxHits per windowMs, keyed by any string (e.g. socket id). */
+class RateLimiter {
+  constructor(maxHits, windowMs) {
+    this.maxHits = maxHits;
+    this.windowMs = windowMs;
+    /** @type {Map<string, number[]>} */
+    this.hits = new Map();
+  }
+
+  allow(key) {
+    const now = Date.now();
+    const arr = (this.hits.get(key) || []).filter((t) => now - t < this.windowMs);
+    if (arr.length >= this.maxHits) {
+      this.hits.set(key, arr);
+      return false;
+    }
+    arr.push(now);
+    this.hits.set(key, arr);
+    return true;
+  }
+
+  clear(key) {
+    this.hits.delete(key);
+  }
+}
+
+module.exports = { RoomManager, Room, RateLimiter, AVATAR_EMOJIS };

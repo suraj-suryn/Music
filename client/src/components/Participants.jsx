@@ -8,6 +8,7 @@ export default function Participants({ room, you, socket }) {
         {room.participants.map((p) => (
           <div className="participant-row" key={p.id}>
             <span className={`role-dot ${p.role}`} />
+            <span className="p-avatar">{p.avatar || '🙂'}</span>
             <span className="p-name">{p.name}{p.id === you?.id ? ' (you)' : ''}</span>
             <span className="p-role">{p.role === 'host' ? 'Host' : p.role === 'codj' ? 'Co-DJ' : ''}</span>
             {isHost && p.id !== you.id && (

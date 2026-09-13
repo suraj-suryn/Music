@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getSocket } from '../socket.js';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -65,6 +66,7 @@ export default function Home() {
 
   return (
     <div className="page home-page">
+      <div className="theme-toggle-corner"><ThemeToggle /></div>
       <div className="home-card">
         <h1 className="brand">🎧 SyncTunes</h1>
         <p className="tagline">Create a room, share the link, and listen together — perfectly in sync.</p>
